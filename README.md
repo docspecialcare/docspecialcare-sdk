@@ -137,6 +137,10 @@ npm run bindings         # WASM=path/to/docspecialcare.wasm to use another build
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Issues labelled `good first issue` are scoped for newcomers.
 
+## Design
+
+How records, keys, chat and the server fit together, and the threat model: [docs/design.md](docs/design.md).
+
 ## Roadmap
 
 See the [project roadmap](https://github.com/docspecialcare/.github/blob/main/ROADMAP.md) and the issues labelled `good first issue`.
