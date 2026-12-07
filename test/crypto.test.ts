@@ -35,7 +35,10 @@ describe("record sealing", () => {
 
     expect(Object.keys(sealed.keys).sort()).toEqual([DOCTOR, PATIENT]);
     expect(hash).toEqual(await sha256(fromBase64(sealed.ciphertext)));
-    expect(sealed.ciphertext).not.toContain("BP");
+    // The plaintext must not appear in the ciphertext bytes. (Checking the base64
+    // string for "BP" was flaky: random base64 contains it ~2% of the time.)
+    const ct = Buffer.from(fromBase64(sealed.ciphertext));
+    expect(ct.includes(Buffer.from("BP 120/80"))).toBe(false);
 
     for (const [acc, kp] of [[PATIENT, patient], [DOCTOR, doctor]] as const) {
       const r = await open({ ciphertext: sealed.ciphertext, nonce: sealed.nonce, key: sealed.keys[acc]! }, kp, hash);
